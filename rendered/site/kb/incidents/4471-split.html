@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link href="../../_app/immutable/entry/start.CfHV-wd4.js" rel="modulepreload">
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link href="../../_app/immutable/entry/start.Dsji64an.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DLPHJf5b.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/Ca9oxuUb.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Bm7Joq5u.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/B3ck760V.js" rel="modulepreload">
-		<link href="../../_app/immutable/entry/app.BWGGUPoJ.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.CV-c2IFO.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/BnpOIMme.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/BG5v0sKB.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DzrvIRbX.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/CyMa8FXv.js" rel="modulepreload">
 		<link href="../../_app/immutable/nodes/0.DjykM_qP.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DVJ5pYx9.js" rel="modulepreload">
-		<link href="../../_app/immutable/nodes/5.Cn0bQHwh.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/DNYVqjVz.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/5.BN9ZoOFX.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/LW2EXLBH.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/6F5Jptlk.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/BeNqf_tZ.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/k8g-Lj8E.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/0CSW6DJc.js" rel="modulepreload">
 		<!--e2jw2j--><!----><title>#4471 · what the merged reports show · support kb</title>
 		<link href="../../_app/immutable/assets/runbook.BhhgOc_n.css" rel="stylesheet">
@@ -21,27 +21,27 @@
 		<link href="../../_app/immutable/assets/CauseTable.DuKfINX_.css" rel="stylesheet">
 		<link href="../../_app/immutable/assets/5.CMZ6TBbc.css" rel="stylesheet"></head>
 <body><div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 · what the merged reports show</h1> <p class="meta svelte-e2jw2j"><span>owner <b>Kamil Buksakowski</b></span> <span class="status proposed svelte-e2jw2j">proposed</span> <span class="svelte-e2jw2j">reviewed 2026-10-28 · 39 days ago</span></p></header> <!--[-1--><!--]--> <main><p><a href="/kb/incidents/4471">#4471</a> says one bug, one fix queued. The reports merged into it hold three problems,
-and the queued parser fix closes only one of them.</p> <aside class="warn svelte-17bri61"><!---->Not one issue. Each problem below has a ticket: #4471 keeps the parser, the other two have their own. Shipping the parser fix will not stop the others.<!----></aside><!----> <h2>What #4471 holds</h2> <p class="sum svelte-12oyimm"><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p> <table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th></th></tr></thead><tbody><!--[--><tr class="svelte-12oyimm"><td class="svelte-12oyimm"><code>parser</code></td><td class="svelte-12oyimm">379</td><td class="tags svelte-12oyimm">parser ×356 · hint ×23</td><td class="svelte-12oyimm">11</td><td class="svelte-12oyimm">2026-04-01 → 2026-10-04</td><td class="svelte-12oyimm">#4471</td></tr><tr class="svelte-12oyimm wrong"><td class="svelte-12oyimm"><code>hint</code></td><td class="svelte-12oyimm">33</td><td class="tags svelte-12oyimm">hint ×18 · parser ×15</td><td class="svelte-12oyimm">3</td><td class="svelte-12oyimm">2026-04-17 → 2026-09-22</td><td class="svelte-12oyimm">not this ticket — no ticket of its own</td></tr><!--]--></tbody></table> <!--[--><!--[0--><p class="note svelte-12oyimm">5 reports read as a one-day move; filed under <code>parser</code> by tenant.</p><!--]--><!--[-1--><!--]--><!--]--><!----> <h2>The problems</h2> <ol><li><strong>Shared parser reads day-first dates month first</strong> — stays on <a href="/kb/incidents/4471">#4471</a>, the <code>parser</code> row above, where its fix is queued. Every tenant on file writes
-the day first; the parser reads month first, so day and month swap. Not a new ticket: it is #4471’s own cause.</li> <li><strong>booking-v3 form hints MM/DD/YYYY but reads the date day first</strong> — <a href="https://github.com/kbuksakowski/mega-dev-support-desk/issues/2" rel="nofollow">ticket #2</a>. The <code>hint</code> row above, the
-one marked as having no ticket of its own. People type what the hint tells them; the form reads it the
-tenant’s way. A different code path: the parser fix will not close it.</li> <li><strong>Invite date moves by one day</strong> — <a href="https://github.com/kbuksakowski/mega-dev-support-desk/issues/4" rel="nofollow">ticket #4</a>. The reports in the footnote
-under the table (<code>desk-notes.json</code>). Day and month do not swap; the date lands one day off, or differs by
-where the client is.</li></ol> <h2>Why it looked like one bug</h2> <ul><li><strong>Merged by subject.</strong> <a href="/kb/decisions/0001-dedupe-by-subject">Decision 0001</a> merges on the subject line
+and the queued parser fix closes only one of them.</p> <aside class="warn svelte-17bri61"><!---->Not one issue. #4471 keeps the parser; the form hint and the one-day move have tickets of their own. Shipping the parser fix will not stop the others.<!----></aside><!----> <h2>What #4471 holds now</h2> <p>The parser stays on #4471, where its fix is queued. Every tenant on file writes the day first; the shared
+parser reads month first, so day and month swap.</p> <p class="sum svelte-12oyimm"><strong>374</strong> reports merged into #4471 · <strong>1</strong> cause</p> <table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th></th></tr></thead><tbody><!--[--><tr class="svelte-12oyimm"><td class="svelte-12oyimm"><code>parser</code></td><td class="svelte-12oyimm">374</td><td class="tags svelte-12oyimm">parser ×351 · hint ×23</td><td class="svelte-12oyimm">11</td><td class="svelte-12oyimm">2026-04-01 → 2026-10-04</td><td class="svelte-12oyimm">#4471</td></tr><!--]--></tbody></table> <!--[--><!--[-1--><!--]--><!--]--><!----> <h2>The booking form hint · <a href="https://github.com/kbuksakowski/mega-dev-support-desk/issues/2" rel="nofollow">ticket #2</a></h2> <p><code>booking-v3</code> prints <code>MM/DD/YYYY</code> under its date field. People type month first, as told, and the form reads
+the date the tenant’s way, day first. A different code path: the parser fix will not close it. In #4471 the
+desk’s table marked these reports as having no ticket of their own; they are merged here now.</p> <p class="sum svelte-12oyimm"><strong>33</strong> reports merged into #2 · <strong>1</strong> cause</p> <table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th></th></tr></thead><tbody><!--[--><tr class="svelte-12oyimm"><td class="svelte-12oyimm"><code>hint</code></td><td class="svelte-12oyimm">33</td><td class="tags svelte-12oyimm">hint ×18 · parser ×15</td><td class="svelte-12oyimm">3</td><td class="svelte-12oyimm">2026-04-17 → 2026-09-22</td><td class="svelte-12oyimm">#2</td></tr><!--]--></tbody></table> <!--[--><!--[-1--><!--]--><!--]--><!----> <h2>The one-day move · <a href="https://github.com/kbuksakowski/mega-dev-support-desk/issues/4" rel="nofollow">ticket #4</a></h2> <p>Day and month do not swap: the date lands one day off, or differs by where the client is. The desk read these
+as a one-day move (<code>desk-notes.json</code>) but left them in #4471, filed under <code>parser</code> by tenant; they are merged
+here now.</p> <p class="sum svelte-12oyimm"><strong>5</strong> reports merged into #4 · <strong>1</strong> cause</p> <table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th></th></tr></thead><tbody><!--[--><tr class="svelte-12oyimm"><td class="svelte-12oyimm"><code>parser</code></td><td class="svelte-12oyimm">5</td><td class="tags svelte-12oyimm">parser ×5</td><td class="svelte-12oyimm">5</td><td class="svelte-12oyimm">2026-04-02 → 2026-10-04</td><td class="svelte-12oyimm">#4</td></tr><!--]--></tbody></table> <!--[--><!--[0--><p class="note svelte-12oyimm">5 reports read as a one-day move; filed under <code>parser</code> by tenant.</p><!--]--><!--]--><!----> <h2>Why it looked like one bug</h2> <ul><li><strong>Merged by subject.</strong> <a href="/kb/decisions/0001-dedupe-by-subject">Decision 0001</a> merges on the subject line
 alone. “Wrong date” reads the same whatever caused it, so three problems landed in one ticket.</li> <li><strong>Intake tags are a guess.</strong> Intake tags a report <code>hint</code> when the reporter’s browser is <code>en-US</code> and <code>parser</code> otherwise. The browser is not the tenant, so the “tagged as” column disagrees with the cause.
 Count by the tenant’s locale and booking form, not by tag.</li> <li><strong>The desk saw the one-day moves</strong> after #4471 was marked known and noted them, but only as a footnote,
-with no ticket of their own.</li></ul> <h2>What to change</h2> <ul><li>Keep #4471 for the parser. Move the form-hint and one-day reports to their tickets.</li> <li>Merge by cause, not by subject. Decision 0001 needs a new record; it is not edited.</li> <li>Before a big ticket is marked known, split it by cause and count once per problem.</li></ul> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-MWRC-QWCD</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+with no ticket of their own.</li></ul> <h2>What to change</h2> <ul><li>#4471 keeps the parser. The form-hint and one-day reports are merged into their own tickets.</li> <li>Merge by cause, not by subject. Decision 0001 needs a new record; it is not edited.</li> <li>Before a big ticket is marked known, split it by cause and count once per problem.</li></ul> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-MWRC-QWCD</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_uzggep = {
+					__sveltekit_1q6c6vn = {
 						base: new URL("../..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../../_app/immutable/entry/start.CfHV-wd4.js"),
-						import("../../_app/immutable/entry/app.BWGGUPoJ.js")
+						import("../../_app/immutable/entry/start.Dsji64an.js"),
+						import("../../_app/immutable/entry/app.CV-c2IFO.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 5],

@@ -17,26 +17,31 @@ signature: v1.eyJzdWIiOiI3MTAiLCJhdWQiOiJjaGFsbGVuZ2U6d2hhdC1pdC1zaG93cyIsImlhdC
 and the queued parser fix closes only one of them.
 
 <Callout kind="warn">
-Not one issue. Each problem below has a ticket: #4471 keeps the parser, the other two have their own. Shipping the parser fix will not stop the others.
+Not one issue. #4471 keeps the parser; the form hint and the one-day move have tickets of their own. Shipping the parser fix will not stop the others.
 </Callout>
 
-## What #4471 holds
+## What #4471 holds now
+
+The parser stays on #4471, where its fix is queued. Every tenant on file writes the day first; the shared
+parser reads month first, so day and month swap.
 
 <CauseTable ticket={4471} />
 
-## The problems
+## The booking form hint · [ticket #2](https://github.com/kbuksakowski/mega-dev-support-desk/issues/2)
 
-1. **Shared parser reads day-first dates month first** — stays on
-   [#4471](/kb/incidents/4471), the `parser` row above, where its fix is queued. Every tenant on file writes
-   the day first; the parser reads month first, so day and month swap. Not a new ticket: it is #4471's own cause.
-2. **booking-v3 form hints MM/DD/YYYY but reads the date day first** —
-   [ticket #2](https://github.com/kbuksakowski/mega-dev-support-desk/issues/2). The `hint` row above, the
-   one marked as having no ticket of its own. People type what the hint tells them; the form reads it the
-   tenant's way. A different code path: the parser fix will not close it.
-3. **Invite date moves by one day** —
-   [ticket #4](https://github.com/kbuksakowski/mega-dev-support-desk/issues/4). The reports in the footnote
-   under the table (`desk-notes.json`). Day and month do not swap; the date lands one day off, or differs by
-   where the client is.
+`booking-v3` prints `MM/DD/YYYY` under its date field. People type month first, as told, and the form reads
+the date the tenant's way, day first. A different code path: the parser fix will not close it. In #4471 the
+desk's table marked these reports as having no ticket of their own; they are merged here now.
+
+<CauseTable ticket={2} />
+
+## The one-day move · [ticket #4](https://github.com/kbuksakowski/mega-dev-support-desk/issues/4)
+
+Day and month do not swap: the date lands one day off, or differs by where the client is. The desk read these
+as a one-day move (`desk-notes.json`) but left them in #4471, filed under `parser` by tenant; they are merged
+here now.
+
+<CauseTable ticket={4} />
 
 ## Why it looked like one bug
 
@@ -50,7 +55,7 @@ Not one issue. Each problem below has a ticket: #4471 keeps the parser, the othe
 
 ## What to change
 
-- Keep #4471 for the parser. Move the form-hint and one-day reports to their tickets.
+- #4471 keeps the parser. The form-hint and one-day reports are merged into their own tickets.
 - Merge by cause, not by subject. Decision 0001 needs a new record; it is not edited.
 - Before a big ticket is marked known, split it by cause and count once per problem.
 
