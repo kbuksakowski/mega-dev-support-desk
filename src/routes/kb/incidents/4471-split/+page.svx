@@ -4,7 +4,7 @@ title: '#4471 · what the merged reports show'
 owner: Kamil Buksakowski
 status: proposed
 reviewed: 2026-10-28
-signature: Kamil Buksakowski
+signature: v1.eyJzdWIiOiI3MTAiLCJhdWQiOiJjaGFsbGVuZ2U6d2hhdC1pdC1zaG93cyIsImlhdCI6MTc5NjU5MDExOCwiZXhwIjoxNzk2Njc2NTE4fQ.hbdepKpEYoo9X5HrfgRLBFf4CSGA2cxBizRMhhw0GzY
 ---
 
 <script>
@@ -17,7 +17,7 @@ signature: Kamil Buksakowski
 and the queued parser fix closes only one of them.
 
 <Callout kind="warn">
-Not one issue. Each problem below has its own ticket. Shipping the parser fix will not stop the others.
+Not one issue. Each problem below has a ticket: #4471 keeps the parser, the other two have their own. Shipping the parser fix will not stop the others.
 </Callout>
 
 ## What #4471 holds
@@ -26,10 +26,9 @@ Not one issue. Each problem below has its own ticket. Shipping the parser fix wi
 
 ## The problems
 
-1. **Shared parser reads day-first dates month first** —
-   [ticket #1](https://github.com/kbuksakowski/mega-dev-support-desk/issues/1). The `parser` row above,
-   counted the way the desk files reports: by tenant, the one-day moves in its footnote included. Every tenant on file writes the day first; the parser reads
-   month first, so day and month swap.
+1. **Shared parser reads day-first dates month first** — stays on
+   [#4471](/kb/incidents/4471), the `parser` row above, where its fix is queued. Every tenant on file writes
+   the day first; the parser reads month first, so day and month swap. Not a new ticket: it is #4471's own cause.
 2. **booking-v3 form hints MM/DD/YYYY but reads the date day first** —
    [ticket #2](https://github.com/kbuksakowski/mega-dev-support-desk/issues/2). The `hint` row above, the
    one marked as having no ticket of its own. People type what the hint tells them; the form reads it the
